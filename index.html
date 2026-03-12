@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tita Bun Collective — Savings Ritual</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:        #0E0E0E;
+      --deep:       #2B0000;
+      --burgundy:   #5E0101;
+      --terra:      #B53725;
+      --cream:      #EDE6CF;
+      --blush:      #DAC3B4;
+      --white:      #FAF8F4;
+      --border:     rgba(43,0,0,0.12);
+      --shadow:     0 2px 24px rgba(43,0,0,0.08);
+      --radius:     4px;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── LAYOUT ───────────────────────────────────────────── */
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* ── HEADER ───────────────────────────────────────────── */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px 0 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-eyebrow {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terra);
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--deep);
+      line-height: 1.1;
+    }
+
+    .header-meta {
+      text-align: right;
+      font-size: 12px;
+      color: var(--burgundy);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── SECTION TITLES ────────────────────────────────────── */
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--deep);
+      line-height: 1.2;
+      margin-bottom: 32px;
+    }
+
+    section { margin-bottom: 56px; }
+
+    /* ── PROGRESS CARDS ────────────────────────────────────── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card.featured {
+      background: var(--deep);
+      color: var(--cream);
+      border-color: var(--deep);
+    }
+
+    .stat-card .stat-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 8px;
+    }
+
+    .stat-card.featured .stat-label { color: var(--blush); }
+
+    .stat-card .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--deep);
+      line-height: 1;
+    }
+
+    .stat-card.featured .stat-value { color: var(--cream); }
+
+    .stat-card .stat-sub {
+      font-size: 11px;
+      color: var(--burgundy);
+      margin-top: 6px;
+    }
+
+    .stat-card.featured .stat-sub { color: var(--blush); opacity: 0.8; }
+
+    /* ── PROGRESS BAR ──────────────────────────────────────── */
+    .progress-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .progress-title {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+    }
+
+    .progress-pct {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--deep);
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--cream);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--burgundy), var(--terra));
+      border-radius: 99px;
+      transition: width 0.6s cubic-bezier(.4,0,.2,1);
+    }
+
+    .progress-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--burgundy);
+      margin-top: 8px;
+    }
+
+    /* ── NUMBER GRID ───────────────────────────────────────── */
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .num-cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      cursor: default;
+      transition: all 0.15s ease;
+    }
+
+    .num-cell.used {
+      background: var(--deep);
+      border-color: var(--deep);
+      color: var(--cream);
+      opacity: 0.7;
+      text-decoration: line-through;
+    }
+
+    .num-cell.available:hover {
+      background: var(--blush);
+      border-color: var(--terra);
+      cursor: pointer;
+    }
+
+    /* ── CALCULATOR CARD ───────────────────────────────────── */
+    .calc-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .calc-card-header {
+      background: var(--deep);
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .calc-card-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--cream);
+      font-weight: 400;
+    }
+
+    .calc-card-body { padding: 28px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 540px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+
+    .field label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color 0.15s;
+      width: 100%;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--terra);
+      background: var(--white);
+    }
+
+    .field textarea { resize: vertical; min-height: 64px; }
+
+    .field input.error { border-color: var(--terra); background: #fff5f5; }
+
+    .error-msg {
+      font-size: 11px;
+      color: var(--terra);
+      margin-top: 2px;
+    }
+
+    /* contribution preview */
+    .contribution-preview {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .contribution-preview .preview-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 4px;
+    }
+
+    .contribution-preview .preview-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      color: var(--deep);
+      line-height: 1;
+    }
+
+    .contribution-preview .preview-formula {
+      font-size: 12px;
+      color: var(--terra);
+      margin-top: 4px;
+    }
+
+    /* ── BUTTONS ────────────────────────────────────────────── */
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--radius);
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--terra);
+      color: var(--white);
+    }
+
+    .btn-primary:hover { background: var(--burgundy); }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--deep);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: var(--cream); border-color: var(--terra); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--terra);
+      padding: 8px 12px;
+      font-size: 11px;
+    }
+
+    .btn-ghost:hover { color: var(--burgundy); }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--terra);
+      border: 1px solid rgba(181,55,37,0.3);
+      font-size: 11px;
+      padding: 6px 12px;
+    }
+
+    .btn-danger:hover { background: #fff0ee; }
+
+    .btn-sm { padding: 7px 14px; font-size: 10px; }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* ── RANDOM GENERATE ───────────────────────────────────── */
+    .random-btn-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .random-hint {
+      font-size: 11px;
+      color: var(--terra);
+      font-style: italic;
+    }
+
+    /* ── LOG TABLE ─────────────────────────────────────────── */
+    .log-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .log-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .log-toolbar h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--deep);
+      font-weight: 400;
+    }
+
+    .table-scroll { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead th {
+      background: var(--cream);
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.1s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #faf8f6; }
+
+    tbody tr.editing { background: #fdf9f5; }
+
+    td {
+      padding: 14px 16px;
+      color: var(--ink);
+      vertical-align: middle;
+    }
+
+    td.invested-badge span {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: #f0faf4;
+      color: #2d7a4a;
+      border: 1px solid #b6e5c8;
+    }
+
+    td.invested-badge span.pending {
+      background: #fff9f0;
+      color: #a06000;
+      border-color: #f5d999;
+    }
+
+    .week-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: var(--deep);
+    }
+
+    .num-pulled {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--terra);
+      font-weight: 600;
+    }
+
+    .amount-cell {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: var(--deep);
+      font-weight: 600;
+    }
+
+    /* inline edit */
+    .inline-input {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--cream);
+      border: 1px solid var(--terra);
+      border-radius: var(--radius);
+      padding: 5px 8px;
+      width: 100%;
+      max-width: 160px;
+      outline: none;
+    }
+
+    .inline-select {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      background: var(--cream);
+      border: 1px solid var(--terra);
+      border-radius: var(--radius);
+      padding: 5px 8px;
+      outline: none;
+    }
+
+    /* ── EMPTY STATE ────────────────────────────────────────── */
+    .empty-state {
+      padding: 56px 24px;
+      text-align: center;
+    }
+
+    .empty-state .empty-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+
+    .empty-state p {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--burgundy);
+      font-style: italic;
+    }
+
+    .empty-state small {
+      display: block;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--terra);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── TOAST ──────────────────────────────────────────────── */
+    .toast-wrap {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--deep);
+      color: var(--cream);
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      box-shadow: 0 4px 24px rgba(43,0,0,0.25);
+      max-width: 280px;
+      animation: slideUp 0.3s ease;
+    }
+
+    .toast.error-toast { background: var(--terra); }
+
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ── REMAINING AMOUNTS ──────────────────────────────────── */
+    .amounts-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .amount-pill {
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .amounts-toggle {
+      background: none;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terra);
+      cursor: pointer;
+      margin-top: 12px;
+      padding: 0;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      margin-top: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    footer p {
+      font-size: 11px;
+      color: var(--terra);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .site-header { padding: 20px 0 16px; margin-bottom: 32px; }
+      .brand-name { font-size: 18px; }
+      .section-title { font-size: 22px; }
+      .contribution-preview .preview-amount { font-size: 32px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .toast-wrap { right: 16px; bottom: 16px; }
+      .number-grid { grid-template-columns: repeat(10, 1fr); gap: 4px; }
+      .num-cell { font-size: 9px; }
+    }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useCallback, useRef } = React;
+
+/* ─── Constants ─────────────────────────────────── */
+const STORAGE_KEY = 'titabun_savings_entries';
+const DESTINATIONS = ['Roth IRA', 'Savings', 'Brokerage', 'Emergency Fund', 'Other'];
+
+/* ─── Helpers ───────────────────────────────────── */
+const fmt = (n) =>
+  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+
+const fmtDate = (iso) => {
+  if (!iso) return '—';
+  const d = new Date(iso + 'T12:00:00');
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+};
+
+const today = () => new Date().toISOString().slice(0, 10);
+
+const genId = () => Math.random().toString(36).slice(2, 9);
+
+function loadEntries() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch { return []; }
+}
+
+function saveEntries(entries) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+}
+
+/* ─── Toast ─────────────────────────────────────── */
+function useToast() {
+  const [toasts, setToasts] = useState([]);
+  const show = useCallback((msg, type = 'success') => {
+    const id = genId();
+    setToasts(t => [...t, { id, msg, type }]);
+    setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 3000);
+  }, []);
+  return { toasts, show };
+}
+
+/* ─── Main App ──────────────────────────────────── */
+function App() {
+  const [entries, setEntries] = useState(loadEntries);
+  const [numberInput, setNumberInput] = useState('');
+  const [dateInput, setDateInput] = useState(today());
+  const [destination, setDestination] = useState('Roth IRA');
+  const [notes, setNotes] = useState('');
+  const [numError, setNumError] = useState('');
+  const [editId, setEditId] = useState(null);
+  const [editData, setEditData] = useState({});
+  const [showAllAmounts, setShowAllAmounts] = useState(false);
+  const { toasts, show: toast } = useToast();
+
+  // Persist on change
+  useEffect(() => { saveEntries(entries); }, [entries]);
+
+  const usedNumbers = new Set(entries.map(e => e.number));
+  const availableNumbers = Array.from({ length: 100 }, (_, i) => i + 1).filter(n => !usedNumbers.has(n));
+  const totalInvested = entries.filter(e => e.invested).reduce((s, e) => s + e.contribution, 0);
+  const totalLogged = entries.reduce((s, e) => s + e.contribution, 0);
+  const pct = Math.round((usedNumbers.size / 100) * 100);
+
+  // Remaining contribution amounts (sorted)
+  const remainingAmounts = availableNumbers.map(n => n * 4).sort((a, b) => a - b);
+
+  /* ── Validate number input ── */
+  function validateNumber(val) {
+    const n = parseInt(val, 10);
+    if (!val) { setNumError(''); return null; }
+    if (isNaN(n) || n < 1 || n > 100) { setNumError('Enter a number between 1 and 100.'); return null; }
+    if (usedNumbers.has(n)) { setNumError(`${n} has already been used. Pick another.`); return null; }
+    setNumError('');
+    return n;
+  }
+
+  function handleNumberChange(val) {
+    setNumberInput(val);
+    validateNumber(val);
+  }
+
+  /* ── Random number ── */
+  function generateRandom() {
+    if (availableNumbers.length === 0) {
+      toast('All 100 numbers have been used!', 'error');
+      return;
+    }
+    const idx = Math.floor(Math.random() * availableNumbers.length);
+    const n = availableNumbers[idx];
+    setNumberInput(String(n));
+    setNumError('');
+    toast(`Generated: ${n} → ${fmt(n * 4)}`);
+  }
+
+  /* ── Add entry ── */
+  function handleAdd(e) {
+    e.preventDefault();
+    const n = validateNumber(numberInput);
+    if (!n) return;
+
+    const nextWeek = entries.length > 0 ? Math.max(...entries.map(x => x.week)) + 1 : 1;
+    const entry = {
+      id: genId(),
+      week: nextWeek,
+      date: dateInput,
+      number: n,
+      contribution: n * 4,
+      destination,
+      notes,
+      invested: false,
+    };
+
+    setEntries(prev => [entry, ...prev]);
+    setNumberInput('');
+    setNotes('');
+    setDateInput(today());
+    toast(`Week ${nextWeek} logged — ${fmt(entry.contribution)} to ${destination}`);
+  }
+
+  /* ── Mark invested toggle ── */
+  function toggleInvested(id) {
+    setEntries(prev => prev.map(e => e.id === id ? { ...e, invested: !e.invested } : e));
+  }
+
+  /* ── Delete ── */
+  function deleteEntry(id) {
+    if (!confirm('Remove this entry? The number will become available again.')) return;
+    setEntries(prev => prev.filter(e => e.id !== id));
+    toast('Entry removed.');
+  }
+
+  /* ── Edit ── */
+  function startEdit(entry) {
+    setEditId(entry.id);
+    setEditData({ destination: entry.destination, notes: entry.notes, date: entry.date });
+  }
+
+  function saveEdit(id) {
+    setEntries(prev => prev.map(e =>
+      e.id === id ? { ...e, ...editData } : e
+    ));
+    setEditId(null);
+    toast('Entry updated.');
+  }
+
+  /* ── Export CSV ── */
+  function exportCSV() {
+    const header = ['Week', 'Date', 'Number', 'Contribution', 'Destination', 'Notes', 'Invested'].join(',');
+    const rows = [...entries]
+      .sort((a, b) => a.week - b.week)
+      .map(e => [
+        e.week, e.date, e.number, e.contribution,
+        `"${e.destination}"`, `"${(e.notes || '').replace(/"/g, '""')}"`,
+        e.invested ? 'Yes' : 'No'
+      ].join(','));
+    const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'titabun-savings-log.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('CSV exported!');
+  }
+
+  const parsedNumber = parseInt(numberInput, 10);
+  const previewValid = !isNaN(parsedNumber) && parsedNumber >= 1 && parsedNumber <= 100 && !usedNumbers.has(parsedNumber);
+
+  /* ── Render ── */
+  return (
+    <div className="app-shell">
+
+      {/* Header */}
+      <header className="site-header">
+        <div className="brand">
+          <span className="brand-eyebrow">Tita Bun Collective</span>
+          <span className="brand-name">Savings Ritual</span>
+        </div>
+        <div className="header-meta">
+          <div>Weekly Challenge</div>
+          <div style={{ fontSize: '11px', opacity: 0.7, marginTop: '2px' }}>
+            {entries.length} of 100 weeks logged
+          </div>
+        </div>
+      </header>
+
+      {/* ── PROGRESS ── */}
+      <section>
+        <div className="section-label">Your Progress</div>
+
+        <div className="stats-grid">
+          <div className="stat-card featured">
+            <div className="stat-label">Total Invested</div>
+            <div className="stat-value">{fmt(totalInvested)}</div>
+            <div className="stat-sub">of {fmt(totalLogged)} logged</div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-label">Numbers Used</div>
+            <div className="stat-value">{usedNumbers.size}</div>
+            <div className="stat-sub">of 100</div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-label">Remaining</div>
+            <div className="stat-value">{100 - usedNumbers.size}</div>
+            <div className="stat-sub">numbers left</div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-label">Potential Left</div>
+            <div className="stat-value" style={{ fontSize: '24px' }}>
+              {fmt(remainingAmounts.reduce((s, x) => s + x, 0))}
+            </div>
+            <div className="stat-sub">remaining to save</div>
+          </div>
+        </div>
+
+        {/* Progress Bar */}
+        <div className="progress-wrap">
+          <div className="progress-header">
+            <span className="progress-title">Challenge Completion</span>
+            <span className="progress-pct">{pct}%</span>
+          </div>
+          <div className="progress-track">
+            <div className="progress-fill" style={{ width: `${pct}%` }} />
+          </div>
+          <div className="progress-legend">
+            <span>{usedNumbers.size} used</span>
+            <span>{100 - usedNumbers.size} remaining</span>
+          </div>
+        </div>
+
+        {/* Number Grid */}
+        <div className="progress-wrap">
+          <div className="progress-header">
+            <span className="progress-title">Number Board — 1 to 100</span>
+            <span style={{ fontSize: '11px', color: 'var(--terra)' }}>
+              <span style={{ display: 'inline-block', width: 10, height: 10, background: 'var(--deep)', borderRadius: 2, marginRight: 4 }} />
+              used
+            </span>
+          </div>
+          <div className="number-grid">
+            {Array.from({ length: 100 }, (_, i) => i + 1).map(n => (
+              <div
+                key={n}
+                className={`num-cell ${usedNumbers.has(n) ? 'used' : 'available'}`}
+                title={usedNumbers.has(n) ? `${n} — used` : `${n} = ${fmt(n * 4)}`}
+                onClick={() => {
+                  if (!usedNumbers.has(n)) {
+                    setNumberInput(String(n));
+                    setNumError('');
+                    document.querySelector('.calc-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
+                }}
+              >
+                {n}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CALCULATOR ── */}
+      <section>
+        <div className="section-label">This Week</div>
+        <div className="section-title">Log a Contribution</div>
+
+        <div className="calc-card">
+          <div className="calc-card-header">
+            <h2>Weekly Entry</h2>
+            <div className="random-btn-wrap">
+              <button className="btn btn-secondary btn-sm" onClick={generateRandom} style={{ color: 'var(--cream)', borderColor: 'rgba(237,230,207,0.3)' }}>
+                ↻ Generate Random
+              </button>
+              {availableNumbers.length > 0 && (
+                <span className="random-hint" style={{ color: 'var(--blush)' }}>
+                  {availableNumbers.length} available
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="calc-card-body">
+            <form onSubmit={handleAdd}>
+
+              {/* Contribution Preview */}
+              <div className="contribution-preview">
+                <div>
+                  <div className="preview-label">Contribution Amount</div>
+                  <div className="preview-amount">
+                    {previewValid ? fmt(parsedNumber * 4) : '—'}
+                  </div>
+                  {previewValid && (
+                    <div className="preview-formula">{parsedNumber} × 4 = {parsedNumber * 4}</div>
+                  )}
+                </div>
+                {previewValid && (
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontSize: 11, color: 'var(--terra)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 4 }}>Number</div>
+                    <div style={{ fontFamily: 'Playfair Display, serif', fontSize: 48, color: 'var(--terra)', lineHeight: 1 }}>
+                      {parsedNumber}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="form-row">
+                <div className="field">
+                  <label htmlFor="num-input">Number (1–100)</label>
+                  <input
+                    id="num-input"
+                    type="number"
+                    min="1"
+                    max="100"
+                    step="1"
+                    placeholder="e.g. 47"
+                    value={numberInput}
+                    onChange={e => handleNumberChange(e.target.value)}
+                    className={numError ? 'error' : ''}
+                  />
+                  {numError && <span className="error-msg">{numError}</span>}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="date-input">Date</label>
+                  <input
+                    id="date-input"
+                    type="date"
+                    value={dateInput}
+                    onChange={e => setDateInput(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="form-row">
+                <div className="field">
+                  <label htmlFor="dest-input">Destination</label>
+                  <select
+                    id="dest-input"
+                    value={destination}
+                    onChange={e => setDestination(e.target.value)}
+                  >
+                    {DESTINATIONS.map(d => <option key={d} value={d}>{d}</option>)}
+                  </select>
+                </div>
+
+                <div className="field">
+                  <label htmlFor="notes-input">Notes (optional)</label>
+                  <input
+                    id="notes-input"
+                    type="text"
+                    placeholder="Any notes..."
+                    value={notes}
+                    onChange={e => setNotes(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="btn-row">
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={!!numError || !numberInput}
+                >
+                  + Log This Week
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* ── LOG TABLE ── */}
+      <section>
+        <div className="section-label">History</div>
+
+        <div className="log-wrap">
+          <div className="log-toolbar">
+            <h3>Contribution Log</h3>
+            <div className="btn-row">
+              {entries.length > 0 && (
+                <button className="btn btn-secondary btn-sm" onClick={exportCSV}>
+                  ↓ Export CSV
+                </button>
+              )}
+            </div>
+          </div>
+
+          {entries.length === 0 ? (
+            <div className="empty-state">
+              <div className="empty-icon">✦</div>
+              <p>Your ritual begins here.</p>
+              <small>Log your first weekly contribution above.</small>
+            </div>
+          ) : (
+            <div className="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Week</th>
+                    <th>Date</th>
+                    <th>Number</th>
+                    <th>Amount</th>
+                    <th>Destination</th>
+                    <th>Notes</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...entries].sort((a, b) => b.week - a.week).map(entry => (
+                    editId === entry.id ? (
+                      <tr key={entry.id} className="editing">
+                        <td><span className="week-num">{entry.week}</span></td>
+                        <td>
+                          <input
+                            className="inline-input"
+                            type="date"
+                            value={editData.date}
+                            onChange={e => setEditData(d => ({ ...d, date: e.target.value }))}
+                          />
+                        </td>
+                        <td><span className="num-pulled">{entry.number}</span></td>
+                        <td><span className="amount-cell">{fmt(entry.contribution)}</span></td>
+                        <td>
+                          <select
+                            className="inline-select"
+                            value={editData.destination}
+                            onChange={e => setEditData(d => ({ ...d, destination: e.target.value }))}
+                          >
+                            {DESTINATIONS.map(d => <option key={d} value={d}>{d}</option>)}
+                          </select>
+                        </td>
+                        <td>
+                          <input
+                            className="inline-input"
+                            type="text"
+                            value={editData.notes}
+                            placeholder="Notes..."
+                            onChange={e => setEditData(d => ({ ...d, notes: e.target.value }))}
+                            style={{ maxWidth: '180px' }}
+                          />
+                        </td>
+                        <td colSpan={2}>
+                          <div className="btn-row">
+                            <button className="btn btn-primary btn-sm" onClick={() => saveEdit(entry.id)}>Save</button>
+                            <button className="btn btn-secondary btn-sm" onClick={() => setEditId(null)}>Cancel</button>
+                          </div>
+                        </td>
+                      </tr>
+                    ) : (
+                      <tr key={entry.id}>
+                        <td><span className="week-num">{entry.week}</span></td>
+                        <td style={{ color: 'var(--burgundy)', fontSize: 12 }}>{fmtDate(entry.date)}</td>
+                        <td><span className="num-pulled">{entry.number}</span></td>
+                        <td><span className="amount-cell">{fmt(entry.contribution)}</span></td>
+                        <td style={{ fontSize: 12 }}>{entry.destination}</td>
+                        <td style={{ fontSize: 12, color: 'var(--burgundy)', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          {entry.notes || <span style={{ opacity: 0.35 }}>—</span>}
+                        </td>
+                        <td className="invested-badge">
+                          <span className={entry.invested ? '' : 'pending'} style={{ cursor: 'pointer' }} onClick={() => toggleInvested(entry.id)} title="Click to toggle">
+                            {entry.invested ? '✓ Invested' : 'Pending'}
+                          </span>
+                        </td>
+                        <td>
+                          <div className="btn-row">
+                            <button className="btn btn-ghost" onClick={() => startEdit(entry)} title="Edit">✎</button>
+                            <button className="btn btn-danger btn-sm" onClick={() => deleteEntry(entry.id)} title="Delete">✕</button>
+                          </div>
+                        </td>
+                      </tr>
+                    )
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── REMAINING AMOUNTS ── */}
+      {remainingAmounts.length > 0 && (
+        <section>
+          <div className="section-label">What's Ahead</div>
+          <div className="section-title" style={{ marginBottom: 16 }}>Remaining Contribution Amounts</div>
+          <div className="amounts-grid">
+            {(showAllAmounts ? remainingAmounts : remainingAmounts.slice(0, 20)).map(a => (
+              <span key={a} className="amount-pill">{fmt(a)}</span>
+            ))}
+          </div>
+          {remainingAmounts.length > 20 && (
+            <button className="amounts-toggle" onClick={() => setShowAllAmounts(x => !x)}>
+              {showAllAmounts ? 'Show less ↑' : `Show all ${remainingAmounts.length} ↓`}
+            </button>
+          )}
+        </section>
+      )}
+
+      {/* Footer */}
+      <footer>
+        <p>Tita Bun Collective — Savings Ritual</p>
+        <p>Data stored locally in your browser · {entries.length} entries</p>
+      </footer>
+
+      {/* Toasts */}
+      <div className="toast-wrap">
+        {toasts.map(t => (
+          <div key={t.id} className={`toast ${t.type === 'error' ? 'error-toast' : ''}`}>
+            {t.msg}
+          </div>
+        ))}
+      </div>
+
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
